@@ -3,30 +3,38 @@
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-6">
-        <h2 class="mb-4">Sign In</h2>
-        <form action="" method="post" novalidate>
-            {{ form.hidden_tag() }}
-            <div class="mb-3">
-                {{ form.username.label(class="form-label") }}
-                {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else "")) }}
-                {% for error in form.username.errors %}
-                <div class="invalid-feedback">{{ error }}</div>
-                {% endfor %}
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="mb-4 text-center">Sign In</h2>
+                <form action="" method="post" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.username.label(class="form-label") }}
+                        {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else "")) }}
+                        {% for error in form.username.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.password.label(class="form-label") }}
+                        {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else "")) }}
+                        {% for error in form.password.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3 form-check">
+                        {{ form.remember_me(class="form-check-input") }}
+                        {{ form.remember_me.label(class="form-check-label text-muted") }}
+                    </div>
+                    <div class="d-grid gap-2 mb-3">
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+                <div class="text-center mt-4">
+                    <p class="mb-0 text-muted">New User? <a href="{{ url_for('auth.register') }}" class="text-decoration-none" style="color: var(--accent-neon);">Sign up here</a></p>
+                </div>
             </div>
-            <div class="mb-3">
-                {{ form.password.label(class="form-label") }}
-                {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else "")) }}
-                {% for error in form.password.errors %}
-                <div class="invalid-feedback">{{ error }}</div>
-                {% endfor %}
-            </div>
-            <div class="mb-3 form-check">
-                {{ form.remember_me(class="form-check-input") }}
-                {{ form.remember_me.label(class="form-check-label") }}
-            </div>
-            {{ form.submit(class="btn btn-primary") }}
-        </form>
-        <p class="mt-3">New User? <a href="{{ url_for('auth.register') }}">Click to Register!</a></p>
+        </div>
     </div>
 </div>
 {% endblock %}

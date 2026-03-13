@@ -1,0 +1,205 @@
+:root {
+  --bg-dark: #121212;
+  --surface-dark: #1e1e1e;
+  --surface-light: #2c2c2c;
+  --accent-neon: #39FF14;
+  --accent-hover: #32e011;
+  --text-main: #f5f5f5;
+  --text-muted: #a0a0a0;
+  --radius-app: 20px;
+  --font-family-app: 'Inter', -apple-system, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-family-app);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Enhancements */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Navbar (Top App Bar logic) */
+.navbar {
+  background-color: var(--bg-dark) !important;
+  border-bottom: 1px solid var(--surface-light);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--accent-neon) !important;
+  letter-spacing: -0.05em;
+}
+.nav-link {
+  color: var(--text-main) !important;
+  font-weight: 500;
+}
+.nav-link:hover {
+  color: var(--accent-neon) !important;
+}
+
+/* App-like Cards */
+.card {
+  background-color: var(--surface-dark);
+  border: none;
+  border-radius: var(--radius-app);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.card-header {
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--surface-light);
+  padding: 1.25rem 1.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-main) !important;
+}
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Form Controls Customization */
+.form-label {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+.form-control, .form-select {
+  background-color: var(--bg-dark) !important;
+  border: 1px solid var(--surface-light) !important;
+  color: var(--text-main) !important;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent-neon) !important;
+  box-shadow: 0 0 0 0.25rem rgba(57, 255, 20, 0.25) !important;
+}
+
+/* Primary Neon Buttons */
+.btn-primary, .btn-success, .btn-info {
+  background-color: var(--accent-neon) !important;
+  color: var(--bg-dark) !important;
+  border: none !important;
+  border-radius: 14px;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(57, 255, 20, 0.3);
+}
+.btn-primary:hover, .btn-success:hover, .btn-info:hover {
+  background-color: var(--accent-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(57, 255, 20, 0.4);
+}
+.btn-outline-secondary {
+  color: var(--text-main);
+  border-color: var(--surface-light);
+  border-radius: 14px;
+}
+.btn-outline-secondary:hover {
+  background-color: var(--surface-light);
+  color: var(--text-main);
+}
+.btn-outline-info {
+  color: var(--accent-neon);
+  border-color: var(--accent-neon);
+  border-radius: 12px;
+}
+.btn-outline-info:hover {
+  background-color: var(--accent-neon);
+  color: var(--bg-dark);
+}
+
+/* List Groups */
+.list-group-item {
+  background-color: transparent;
+  border-color: var(--surface-light);
+  color: var(--text-main);
+  padding: 1rem 1.5rem;
+}
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Alerts */
+.alert-info {
+  background-color: rgba(57, 255, 20, 0.1);
+  color: var(--accent-neon);
+  border: 1px solid var(--accent-neon);
+  border-radius: 12px;
+}
+.btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* FullCalendar Overrides for Dark Mode & Layout */
+.fc-theme-standard td, .fc-theme-standard th, .fc-theme-standard .fc-scrollgrid {
+  border-color: var(--surface-light) !important;
+}
+
+/* Fix container overflow and scrolling issues */
+.fc {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Fix table header alignment and overall sizing */
+.fc .fc-scrollgrid-sync-table, .fc .fc-col-header {
+  width: 100% !important;
+}
+
+/* Fix title (e.g. "March 2026") color */
+.fc-toolbar-title {
+  color: var(--text-main) !important;
+  font-weight: 700;
+}
+
+/* Fix header and cell colors */
+.fc .fc-col-header-cell-cushion {
+  color: var(--text-main);
+  padding: 8px 4px !important;
+}
+.fc .fc-daygrid-day-number {
+  color: var(--text-main);
+  padding: 8px !important;
+}
+
+.fc-day-today {
+  background-color: rgba(57, 255, 20, 0.1) !important;
+}
+
+/* Event Styles */
+.fc-event {
+  background-color: var(--accent-neon) !important;
+  border-color: var(--accent-neon) !important;
+  color: var(--bg-dark) !important;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin-top: 2px;
+}
+
+/* Toolbar Buttons */
+.fc-button-primary {
+  background-color: var(--surface-light) !important;
+  border-color: var(--surface-light) !important;
+  color: var(--text-main) !important;
+  text-transform: capitalize;
+}
+.fc-button-primary:hover {
+  background-color: var(--accent-neon) !important;
+  color: var(--bg-dark) !important;
+}
+.fc-button-active {
+  background-color: var(--accent-neon) !important;
+  color: var(--bg-dark) !important;
+}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Welcome to Gym Tracker</h1>
+        <p class="col-md-8 fs-4">Log your workouts, track your intensity, and use AI video analysis to improve your form.</p>
+        {% if current_user.is_anonymous %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('auth.register') }}" role="button">Sign Up Today</a>
+        <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('auth.login') }}" role="button">Login</a>
+        {% else %}
+        <a class="btn btn-success btn-lg" href="{{ url_for('main.dashboard') }}" role="button">Go to Dashboard</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

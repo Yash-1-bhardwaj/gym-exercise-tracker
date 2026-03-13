@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2>AI Video Analysis</h2>
+        <h4 class="text-muted">{{ we.exercise.exercise_name if we.exercise else we.custom_exercise_name }} ({{ we.sets }}x{{ we.reps }})</h4>
+        <a href="{{ url_for('main.view_workout', id=we.workout_id) }}" class="btn btn-outline-secondary mt-2">Back to Workout</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Upload Video</h5>
+            </div>
+            <div class="card-body">
+                <form action="" method="post" enctype="multipart/form-data" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.video.label(class="form-label") }}
+                        {{ form.video(class="form-control" + (" is-invalid" if form.video.errors else "")) }}
+                        {% for error in form.video.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="d-grid gap-2">
+                        {{ form.submit(class="btn btn-primary btn-block") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm border-0 flex-fill">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">AI Feedback</h5>
+            </div>
+            <div class="card-body">
+                {% if we.ai_feedback %}
+                <div class="alert alert-success mt-2" role="alert">
+                    <p class="mb-0">{{ we.ai_feedback }}</p>
+                </div>
+                {% else %}
+                <p class="text-muted">No feedback generated yet. Upload a video to start the analysis.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

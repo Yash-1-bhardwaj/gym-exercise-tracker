@@ -1,0 +1,144 @@
+import os
+from flask import Blueprint, render_template, jsonify, url_for, redirect, flash, request, current_app
+from flask_login import login_required, current_user
+from werkzeug.utils import secure_filename
+from app import db
+from app.models import Workout, WorkoutExercise, Exercise
+from app.forms import WorkoutForm, WorkoutExerciseForm, VideoUploadForm
+from app.ai import analyze_video
+from datetime import datetime, timedelta
+
+bp = Blueprint('main', __name__)
+
+@bp.route('/')
+@bp.route('/index')
+def index():
+    return render_template('index.html', title='Home')
+
+@bp.route('/dashboard')
+@login_required
+def dashboard():
+    return render_template('dashboard.html', title='Dashboard')
+
+@bp.route('/api/calendar_events')
+@login_required
+def calendar_events():
+    workouts = db.session.scalars(
+        db.select(Workout).where(Workout.user_id == current_user.id)
+    ).all()
+    events = []
+    for w in workouts:
+        events.append({
+            'title': w.muscle_group,
+            'start': w.workout_date.isoformat(),
+            'url': url_for('main.view_workout', id=w.id)
+        })
+    return jsonify(events)
+
+@bp.route('/api/weekly_intensity')
+@login_required
+def weekly_intensity():
+    today = datetime.now().date()
+    start_date = today - timedelta(days=6)
+    
+    workouts = db.session.scalars(
+        db.select(Workout).where(
+            Workout.user_id == current_user.id,
+            Workout.workout_date >= start_date,
+            Workout.workout_date <= today
+        ).order_by(Workout.workout_date)
+    ).all()
+    
+    date_intensity = { (start_date + timedelta(days=i)).isoformat(): 0 for i in range(7) }
+    
+    for w in workouts:
+        intensity = sum(ex.sets * ex.reps for ex in w.exercises)
+        date_str = w.workout_date.isoformat()
+        if date_str in date_intensity:
+            date_intensity[date_str] += intensity
+            
+    return jsonify({
+        'labels': list(date_intensity.keys()),
+        'data': list(date_intensity.values())
+    })
+
+@bp.route('/log_workout', methods=['GET', 'POST'])
+@login_required
+def log_workout():
+    form = WorkoutForm()
+    if request.method == 'GET' and 'date' in request.args:
+        try:
+            form.workout_date.data = datetime.strptime(request.args.get('date'), '%Y-%m-%d').date()
+        except ValueError:
+            pass
+            
+    if form.validate_on_submit():
+        workout = Workout(
+            user_id=current_user.id,
+            workout_date=form.workout_date.data,
+            muscle_group=form.muscle_group.data
+        )
+        db.session.add(workout)
+        db.session.commit()
+        return redirect(url_for('main.view_workout', id=workout.id))
+    return render_template('log_workout.html', title='Log Workout', form=form)
+
+@bp.route('/workout/<int:id>', methods=['GET', 'POST'])
+@login_required
+def view_workout(id):
+    workout = db.session.get(Workout, id)
+    if not workout or workout.user_id != current_user.id:
+        flash('Workout not found.')
+        return redirect(url_for('main.dashboard'))
+        
+    form = WorkoutExerciseForm()
+    exercises = db.session.scalars(
+        db.select(Exercise).where(Exercise.muscle_group == workout.muscle_group)
+    ).all()
+    form.exercise_id.choices = [(0, '-- Select Default Exercise --')] + [(e.id, e.exercise_name) for e in exercises]
+    
+    if form.validate_on_submit():
+        we = WorkoutExercise(
+            workout_id=workout.id,
+            sets=form.sets.data,
+            reps=form.reps.data
+        )
+        if form.exercise_id.data and form.exercise_id.data != 0:
+            we.exercise_id = form.exercise_id.data
+        else:
+            we.custom_exercise_name = form.custom_exercise_name.data
+            
+        db.session.add(we)
+        db.session.commit()
+        flash('Exercise added to workout!')
+        return redirect(url_for('main.view_workout', id=workout.id))
+        
+    return render_template('log_workout_exercises.html', title='Workout Details', workout=workout, form=form)
+
+@bp.route('/upload_video/<int:we_id>', methods=['GET', 'POST'])
+@login_required
+def upload_video(we_id):
+    we = db.session.get(WorkoutExercise, we_id)
+    if not we or we.workout.user_id != current_user.id:
+        flash('Exercise not found.')
+        return redirect(url_for('main.dashboard'))
+        
+    form = VideoUploadForm()
+    if form.validate_on_submit():
+        f = form.video.data
+        filename = secure_filename(f.filename)
+        filename = f"{current_user.id}_{we.id}_{int(datetime.now().timestamp())}_{filename}"
+        filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], filename)
+        f.save(filepath)
+        
+        we.video_path = filename
+        
+        # Run AI analysis
+        feedback = analyze_video(filepath)
+        we.ai_feedback = feedback
+        
+        db.session.commit()
+        flash('Video uploaded and analyzed successfully!', 'success')
+        return redirect(url_for('main.upload_video', we_id=we.id))
+        
+    return render_template('upload_video.html', title='Upload Video', we=we, form=form)

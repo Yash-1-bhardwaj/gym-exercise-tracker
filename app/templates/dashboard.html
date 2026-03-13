@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-3">Your Dashboard</h2>
+        <div class="d-flex justify-content-between align-items-center">
+            <h4>Welcome, {{ current_user.username }}</h4>
+            <a href="{{ url_for('main.log_workout') }}" class="btn btn-primary">Log New Workout</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4 shadow-sm border-0">
+            <div class="card-header bg-primary text-white font-weight-bold">
+                Workout Calendar
+            </div>
+            <div class="card-body p-4">
+                <div id='calendar'></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-4 shadow-sm border-0">
+            <div class="card-header bg-success text-white font-weight-bold">
+                Weekly Intensity
+            </div>
+            <div class="card-body p-4">
+                <canvas id="intensityChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            events: '{{ url_for("main.calendar_events") }}',
+            dateClick: function(info) {
+                window.location.href = "{{ url_for('main.log_workout') }}?date=" + info.dateStr;
+            },
+            height: 500
+        });
+        calendar.render();
+
+        fetch('{{ url_for("main.weekly_intensity") }}')
+            .then(response => response.json())
+            .then(data => {
+                var ctx = document.getElementById('intensityChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.labels,
+                        datasets: [{
+                            label: 'Total Intensity',
+                            data: data.data,
+                            backgroundColor: 'rgba(40, 167, 69, 0.6)',
+                            borderColor: '#28a745',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            });
+    });
+</script>
+{% endblock %}

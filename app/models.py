@@ -48,6 +48,7 @@ class WorkoutExercise(db.Model):
     custom_exercise_name = db.Column(db.String(100), nullable=True)
     sets = db.Column(db.Integer, nullable=False)
     reps = db.Column(db.Integer, nullable=False)
+    weight = db.Column(db.Float, nullable=True)
     video_path = db.Column(db.String(256))
     ai_feedback = db.Column(db.Text)
     
@@ -55,4 +56,4 @@ class WorkoutExercise(db.Model):
 
     def __repr__(self):
         name = self.exercise.exercise_name if self.exercise else self.custom_exercise_name
-        return f'<WorkoutExercise {name} (Sets: {self.sets}, Reps: {self.reps})>'
+        return f'<WorkoutExercise {name} (Sets: {self.sets}, Reps: {self.reps}, Weight: {self.weight})>'

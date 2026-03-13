@@ -101,7 +101,8 @@ def view_workout(id):
         we = WorkoutExercise(
             workout_id=workout.id,
             sets=form.sets.data,
-            reps=form.reps.data
+            reps=form.reps.data,
+            weight=form.weight.data
         )
         if form.exercise_id.data and form.exercise_id.data != 0:
             we.exercise_id = form.exercise_id.data

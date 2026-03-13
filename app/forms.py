@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileAllowed, FileRequired
-from wtforms import StringField, PasswordField, BooleanField, SubmitField, SelectField, IntegerField, DateField
+from wtforms import StringField, PasswordField, BooleanField, SubmitField, SelectField, IntegerField, DateField, FloatField
 from wtforms.validators import DataRequired, Email, EqualTo, ValidationError, Optional
 from app.models import User
 from app import db
@@ -45,6 +45,7 @@ class WorkoutExerciseForm(FlaskForm):
     custom_exercise_name = StringField('Or Custom Exercise Name', validators=[Optional()])
     sets = IntegerField('Sets', validators=[DataRequired()])
     reps = IntegerField('Reps', validators=[DataRequired()])
+    weight = FloatField('Weight (Optional)', validators=[Optional()])
     submit = SubmitField('Add Exercise')
 
     def validate(self, **kwargs):

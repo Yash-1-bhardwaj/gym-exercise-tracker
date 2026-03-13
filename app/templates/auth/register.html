@@ -5,7 +5,7 @@
     <div class="col-md-6">
         <div class="card shadow-sm border-0">
             <div class="card-body p-4 p-md-5">
-                <h2 class="mb-4 text-center">Register</h2>
+                <h2 class="mb-4 text-center" style="color: aliceblue;">Register</h2>
                 <form action="" method="post" novalidate>
                     {{ form.hidden_tag() }}
                     <div class="mb-3">
@@ -31,7 +31,8 @@
                     </div>
                     <div class="mb-3">
                         {{ form.password_confirm.label(class="form-label") }}
-                        {{ form.password_confirm(class="form-control" + (" is-invalid" if form.password_confirm.errors else "")) }}
+                        {{ form.password_confirm(class="form-control" + (" is-invalid" if form.password_confirm.errors
+                        else "")) }}
                         {% for error in form.password_confirm.errors %}
                         <div class="invalid-feedback">{{ error }}</div>
                         {% endfor %}
@@ -41,7 +42,8 @@
                     </div>
                 </form>
                 <div class="text-center mt-4">
-                    <p class="mb-0 text-muted">Already have an account? <a href="{{ url_for('auth.login') }}" class="text-decoration-none" style="color: var(--accent-neon);">Log in</a></p>
+                    <p class="mb-0 text-muted">Already have an account? <a href="{{ url_for('auth.login') }}"
+                            class="text-decoration-none" style="color: var(--accent-neon);">Log in</a></p>
                 </div>
             </div>
         </div>

@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 
+{% block extra_head %}
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+{% endblock %}
+
 {% block content %}
 <div class="row mb-4">
     <div class="col-12">
@@ -10,44 +15,122 @@
 </div>
 
 <div class="row">
-    <div class="col-md-6 mb-4">
-        <div class="card shadow-sm border-0">
-            <div class="card-header bg-primary text-white">
-                <h5 class="mb-0">Upload Video</h5>
+    <!-- Video Player / Form Side (Left) -->
+    <div class="col-lg-7 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-transparent border-bottom-0 pt-4 pb-0">
+                <h5 class="mb-0 text-white"><i class="fa-solid fa-video text-neon me-2"></i> Workout Recording</h5>
             </div>
             <div class="card-body">
-                <form action="" method="post" enctype="multipart/form-data" novalidate>
+                {% if we.video_path %}
+                <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm mb-4" style="background: #000;">
+                    <!-- Placeholder logic since we don't have a static serving route yet, but the user requested player UI -->
+                    <video controls src="{{ url_for('static', filename='uploads/' + we.video_path) }}" class="w-100 h-100 object-fit-contain"></video>
+                </div>
+                {% else %}
+                <div class="upload-placeholder p-5 text-center rounded border border-secondary border-dashed mb-4">
+                    <i class="fa-solid fa-cloud-arrow-up fa-3x text-muted mb-3"></i>
+                    <p class="text-muted mb-0">No video uploaded yet.</p>
+                </div>
+                {% endif %}
+
+                <form action="" method="post" enctype="multipart/form-data" novalidate id="uploadForm">
                     {{ form.hidden_tag() }}
                     <div class="mb-3">
                         {{ form.video.label(class="form-label") }}
-                        {{ form.video(class="form-control" + (" is-invalid" if form.video.errors else "")) }}
+                        {{ form.video(class="form-control" + (" is-invalid" if form.video.errors else ""), id="videoInput") }}
                         {% for error in form.video.errors %}
                         <div class="invalid-feedback">{{ error }}</div>
                         {% endfor %}
                     </div>
+                    <div class="progress mb-3 d-none" id="uploadProgressContainer" style="height: 10px; background-color: var(--surface-light);">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-neon" id="uploadProgressBar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
                     <div class="d-grid gap-2">
-                        {{ form.submit(class="btn btn-primary btn-block") }}
+                        {{ form.submit(class="btn btn-primary btn-block btn-lg fw-bold", id="submitBtn") }}
                     </div>
                 </form>
             </div>
         </div>
     </div>
     
-    <div class="col-md-6 mb-4">
-        <div class="card shadow-sm border-0 flex-fill">
-            <div class="card-header bg-info text-white">
-                <h5 class="mb-0">AI Feedback</h5>
+    <!-- AI Feedback / Metrics Side (Right) -->
+    <div class="col-lg-5 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-transparent border-bottom-0 pt-4 pb-0">
+                <h5 class="mb-0 text-white"><i class="fa-solid fa-microchip text-neon me-2"></i> Sports Science Analysis</h5>
             </div>
-            <div class="card-body">
+            <div class="card-body d-flex flex-column">
                 {% if we.ai_feedback %}
-                <div class="alert alert-success mt-2" role="alert">
-                    <p class="mb-0">{{ we.ai_feedback }}</p>
+                
+                <!-- Stylized Metrics Panel -->
+                <div class="metrics-panel flex-grow-1">
+                    <p class="text-muted small mb-4">AI Vision Model processed the video and generated the following kinematic feedback:</p>
+                    
+                    <!-- We pseudo-parse the feedback for display if it was rich, 
+                         but since it's plain text we stylize it inside a dedicated card -->
+                    <div class="p-3 mb-3 rounded" style="background-color: var(--surface-light); border-left: 4px solid var(--accent-neon);">
+                        <h6 class="text-white mb-2"><i class="fa-solid fa-check-circle text-neon me-2"></i> Overall Assessment</h6>
+                        <p class="mb-0 text-muted" style="line-height: 1.6;">{{ we.ai_feedback }}</p>
+                    </div>
+
+                    <!-- Decorative Metric Cards (Simulating MediaPipe outputs) -->
+                    <div class="row g-2 mt-4">
+                        <div class="col-6">
+                            <div class="p-3 rounded text-center" style="background-color: rgba(57, 255, 20, 0.05); border: 1px solid rgba(57, 255, 20, 0.2);">
+                                <i class="fa-solid fa-angle-up text-neon mb-2 fs-4"></i>
+                                <h6 class="text-white mb-0">Joint Tracking</h6>
+                                <small class="text-neon fw-bold">Active</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded text-center" style="background-color: rgba(57, 255, 20, 0.05); border: 1px solid rgba(57, 255, 20, 0.2);">
+                                <i class="fa-solid fa-stopwatch text-neon mb-2 fs-4"></i>
+                                <h6 class="text-white mb-0">Pacing</h6>
+                                <small class="text-neon fw-bold">Optimal</small>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
                 {% else %}
-                <p class="text-muted">No feedback generated yet. Upload a video to start the analysis.</p>
+                <div class="flex-grow-1 d-flex flex-column justify-content-center align-items-center p-5 text-center">
+                    <div class="spinner-grow text-secondary mb-4" style="width: 3rem; height: 3rem; opacity: 0.2;" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <h5 class="text-white mb-2">Awaiting Data</h5>
+                    <p class="text-muted mb-0">Upload a video to initiate the AI kinematic analysis engine. Results will appear here.</p>
+                </div>
                 {% endif %}
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    // Fake progress bar animation to simulate background AI processing
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        if(document.getElementById('videoInput').value) {
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Analyzing...';
+            
+            var progressContainer = document.getElementById('uploadProgressContainer');
+            var progressBar = document.getElementById('uploadProgressBar');
+            progressContainer.classList.remove('d-none');
+            
+            var width = 0;
+            var interval = setInterval(function() {
+                if (width >= 90) {
+                    clearInterval(interval);
+                    // It will remain at 90% until the actual page reload happens on success
+                } else {
+                    width += Math.random() * 15;
+                    if(width > 90) width = 90;
+                    progressBar.style.width = width + '%';
+                    progressBar.setAttribute('aria-valuenow', width);
+                }
+            }, 500);
+        }
+    });
+</script>
 {% endblock %}

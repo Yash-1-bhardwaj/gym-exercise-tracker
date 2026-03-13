@@ -141,6 +141,100 @@ h1, h2, h3, h4, h5, h6 {
   filter: invert(1) grayscale(100%) brightness(200%);
 }
 
+.text-neon {
+  color: var(--accent-neon) !important;
+}
+.border-neon {
+  border-color: var(--accent-neon) !important;
+}
+.bg-neon {
+  background-color: var(--accent-neon) !important;
+}
+
+/* Active Logging Mode Extralarge Inputs & Pill Radios */
+.input-active-mode {
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  text-align: center;
+  padding: 1rem !important;
+  border-width: 2px !important;
+  border-radius: 16px !important;
+}
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pill-radio {
+  display: none;
+}
+.pill-label {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background-color: var(--surface-light);
+  border: 2px solid transparent;
+  border-radius: 50rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.pill-radio:checked + .pill-label {
+  background-color: rgba(57, 255, 20, 0.1);
+  border-color: var(--accent-neon);
+  color: var(--accent-neon);
+  box-shadow: 0 4px 12px rgba(57, 255, 20, 0.2);
+}
+
+/* Vertical Timeline (Dashboard History) */
+.timeline {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-top: 1rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background-color: var(--surface-light);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 0.25rem;
+  left: -21px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--accent-neon);
+  border: 3px solid var(--bg-dark);
+}
+.timeline-date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.timeline-content {
+  background-color: var(--bg-dark);
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--surface-light);
+  transition: transform 0.2s ease;
+}
+.timeline-content:hover {
+  transform: translateX(4px);
+  border-color: rgba(57, 255, 20, 0.4);
+}
+
 /* FullCalendar Overrides for Dark Mode & Layout */
 .fc-theme-standard td, .fc-theme-standard th, .fc-theme-standard .fc-scrollgrid {
   border-color: var(--surface-light) !important;

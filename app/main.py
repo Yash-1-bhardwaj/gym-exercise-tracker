@@ -18,7 +18,51 @@ def index():
 @bp.route('/dashboard')
 @login_required
 def dashboard():
-    return render_template('dashboard.html', title='Dashboard')
+    # Fetch recent workouts for the timeline
+    recent_workouts = db.session.scalars(
+        db.select(Workout)
+        .where(Workout.user_id == current_user.id)
+        .order_by(Workout.workout_date.desc())
+        .limit(10)
+    ).all()
+    
+    # Calculate Streak
+    streak = 0
+    all_dates = db.session.scalars(
+        db.select(Workout.workout_date)
+        .where(Workout.user_id == current_user.id)
+        .order_by(Workout.workout_date.desc())
+        .distinct()
+    ).all()
+    
+    today = datetime.now().date()
+    current_check_date = today
+    
+    if all_dates and all_dates[0] == today:
+        streak = 1
+        current_check_date = today - timedelta(days=1)
+        for d in all_dates[1:]:
+            if d == current_check_date:
+                streak += 1
+                current_check_date -= timedelta(days=1)
+            else:
+                break
+    elif all_dates and all_dates[0] == today - timedelta(days=1):
+        streak = 1
+        current_check_date = today - timedelta(days=2)
+        for d in all_dates[1:]:
+            if d == current_check_date:
+                streak += 1
+                current_check_date -= timedelta(days=1)
+            else:
+                break
+    
+    # Total workouts count for badges
+    total_workouts = db.session.scalar(
+        db.select(db.func.count(Workout.id)).where(Workout.user_id == current_user.id)
+    )
+    
+    return render_template('dashboard.html', title='Dashboard', recent_workouts=recent_workouts, streak=streak, total_workouts=total_workouts)
 
 @bp.route('/api/calendar_events')
 @login_required

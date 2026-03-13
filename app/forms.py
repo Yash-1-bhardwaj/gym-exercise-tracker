@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileAllowed, FileRequired
-from wtforms import StringField, PasswordField, BooleanField, SubmitField, SelectField, IntegerField, DateField, FloatField
+from wtforms import StringField, PasswordField, BooleanField, SubmitField, SelectField, IntegerField, DateField, FloatField, RadioField
 from wtforms.validators import DataRequired, Email, EqualTo, ValidationError, Optional
 from app.models import User
 from app import db
@@ -33,7 +33,7 @@ class RegistrationForm(FlaskForm):
 
 class WorkoutForm(FlaskForm):
     workout_date = DateField('Date', default=date.today, validators=[DataRequired()])
-    muscle_group = SelectField('Muscle Group', choices=[
+    muscle_group = RadioField('Muscle Group', choices=[
         ('Chest', 'Chest'), ('Back', 'Back'), ('Biceps', 'Biceps'),
         ('Triceps', 'Triceps'), ('Shoulders', 'Shoulders'),
         ('Legs', 'Legs'), ('Core', 'Core')

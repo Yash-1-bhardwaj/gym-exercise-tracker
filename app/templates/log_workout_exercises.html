@@ -31,31 +31,31 @@
                         <div class="invalid-feedback">{{ error }}</div>
                         {% endfor %}
                     </div>
-                    <div class="row">
-                        <div class="col-4 mb-3">
-                            {{ form.sets.label(class="form-label") }}
-                            {{ form.sets(class="form-control" + (" is-invalid" if form.sets.errors else "")) }}
+                    <div class="row mb-4">
+                        <div class="col-4">
+                            {{ form.sets.label(class="form-label text-neon fw-bold text-center w-100") }}
+                            {{ form.sets(class="form-control input-active-mode" + (" is-invalid" if form.sets.errors else "")) }}
                             {% for error in form.sets.errors %}
-                            <div class="invalid-feedback">{{ error }}</div>
+                            <div class="invalid-feedback text-center">{{ error }}</div>
                             {% endfor %}
                         </div>
-                        <div class="col-4 mb-3">
-                            {{ form.reps.label(class="form-label") }}
-                            {{ form.reps(class="form-control" + (" is-invalid" if form.reps.errors else "")) }}
+                        <div class="col-4">
+                            {{ form.reps.label(class="form-label text-neon fw-bold text-center w-100") }}
+                            {{ form.reps(class="form-control input-active-mode" + (" is-invalid" if form.reps.errors else "")) }}
                             {% for error in form.reps.errors %}
-                            <div class="invalid-feedback">{{ error }}</div>
+                            <div class="invalid-feedback text-center">{{ error }}</div>
                             {% endfor %}
                         </div>
-                        <div class="col-4 mb-3">
-                            {{ form.weight.label(class="form-label") }}
-                            {{ form.weight(class="form-control" + (" is-invalid" if form.weight.errors else ""), placeholder="e.g. 50.5") }}
+                        <div class="col-4">
+                            {{ form.weight.label(class="form-label text-neon fw-bold text-center w-100") }}
+                            {{ form.weight(class="form-control input-active-mode" + (" is-invalid" if form.weight.errors else ""), placeholder="kg") }}
                             {% for error in form.weight.errors %}
-                            <div class="invalid-feedback">{{ error }}</div>
+                            <div class="invalid-feedback text-center">{{ error }}</div>
                             {% endfor %}
                         </div>
                     </div>
-                    <div class="d-grid gap-2">
-                        {{ form.submit(class="btn btn-primary btn-block") }}
+                    <div class="d-grid gap-2 mt-4">
+                        {{ form.submit(class="btn btn-primary btn-block py-3 fw-bold fs-5") }}
                     </div>
                 </form>
             </div>

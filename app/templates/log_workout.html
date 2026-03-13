@@ -2,30 +2,45 @@
 
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-6">
+    <div class="col-md-8">
         <div class="card shadow-sm border-0">
-            <div class="card-header">
-                <h4 class="mb-0">Log a New Workout</h4>
+            <div class="card-header bg-transparent border-bottom-0 pt-4 pb-0 text-center">
+                <h3 class="mb-0 text-white fw-bold"><i class="fa-solid fa-play text-neon me-2"></i> Start Workout</h3>
             </div>
-            <div class="card-body">
+            <div class="card-body p-4 p-md-5">
                 <form action="" method="post" novalidate>
                     {{ form.hidden_tag() }}
-                    <div class="mb-3">
-                        {{ form.workout_date.label(class="form-label") }}
-                        {{ form.workout_date(class="form-control" + (" is-invalid" if form.workout_date.errors else "")) }}
+                    <div class="mb-4">
+                        {{ form.workout_date.label(class="form-label text-neon fw-bold mb-2") }}
+                        {{ form.workout_date(class="form-control input-active-mode" + (" is-invalid" if form.workout_date.errors else "")) }}
                         {% for error in form.workout_date.errors %}
                         <div class="invalid-feedback">{{ error }}</div>
                         {% endfor %}
                     </div>
-                    <div class="mb-3">
-                        {{ form.muscle_group.label(class="form-label") }}
-                        {{ form.muscle_group(class="form-control" + (" is-invalid" if form.muscle_group.errors else "")) }}
+                    
+                    <div class="mb-5">
+                        <label class="form-label text-neon fw-bold mb-3 w-100 text-center">Select Target Muscle Group</label>
+                        <div class="pill-group justify-content-center">
+                            {% for subfield in form.muscle_group %}
+                                <div>
+                                    {{ subfield(class="pill-radio") }}
+                                    <label for="{{ subfield.id }}" class="pill-label">
+                                        {% if subfield.data == 'Chest' %}<i class="fa-solid fa-child-reaching me-1"></i>{% endif %}
+                                        {% if subfield.data == 'Back' %}<i class="fa-solid fa-person-running me-1"></i>{% endif %}
+                                        {% if subfield.data == 'Legs' %}<i class="fa-solid fa-person-walking me-1"></i>{% endif %}
+                                        {% if subfield.data in ['Biceps', 'Triceps', 'Shoulders', 'Arms'] %}<i class="fa-solid fa-dumbbell me-1"></i>{% endif %}
+                                        {{ subfield.label.text }}
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
                         {% for error in form.muscle_group.errors %}
-                        <div class="invalid-feedback">{{ error }}</div>
+                        <div class="text-danger small mt-2 text-center">{{ error }}</div>
                         {% endfor %}
                     </div>
-                    <div class="d-grid gap-2">
-                        {{ form.submit(class="btn btn-primary btn-block") }}
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        {{ form.submit(class="btn btn-primary btn-block btn-lg fw-bold py-3 fs-5") }}
                     </div>
                 </form>
             </div>

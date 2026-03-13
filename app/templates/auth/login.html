@@ -5,7 +5,7 @@
     <div class="col-md-6">
         <div class="card shadow-sm border-0">
             <div class="card-body p-4 p-md-5">
-                <h2 class="mb-4 text-center">Sign In</h2>
+                <h2 class="mb-4 text-center" style="color: aliceblue;">Sign In</h2>
                 <form action="" method="post" novalidate>
                     {{ form.hidden_tag() }}
                     <div class="mb-3">
@@ -31,7 +31,8 @@
                     </div>
                 </form>
                 <div class="text-center mt-4">
-                    <p class="mb-0 text-muted">New User? <a href="{{ url_for('auth.register') }}" class="text-decoration-none" style="color: var(--accent-neon);">Sign up here</a></p>
+                    <p class="mb-0 text-muted">New User? <a href="{{ url_for('auth.register') }}"
+                            class="text-decoration-none" style="color: var(--accent-neon);">Sign up here</a></p>
                 </div>
             </div>
         </div>

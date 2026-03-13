@@ -1,14 +1,21 @@
 import os
-from flask import Blueprint, render_template, jsonify, url_for, redirect, flash, request, current_app
+from flask import Blueprint, render_template, jsonify, url_for, redirect, flash, request, current_app, send_from_directory
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from app import db
 from app.models import Workout, WorkoutExercise, Exercise
-from app.forms import WorkoutForm, WorkoutExerciseForm, VideoUploadForm
+from app.forms import WorkoutForm, WorkoutExerciseForm, VideoUploadForm, ProfileForm
 from app.ai import analyze_video
 from datetime import datetime, timedelta
 
 bp = Blueprint('main', __name__)
+
+@bp.before_app_request
+def check_profile_completion():
+    if current_user.is_authenticated:
+        if request.endpoint and request.endpoint not in ['static', 'auth.logout', 'main.complete_profile']:
+            if current_user.height is None or current_user.weight is None:
+                return redirect(url_for('main.complete_profile'))
 
 @bp.route('/')
 @bp.route('/index')
@@ -187,3 +194,51 @@ def upload_video(we_id):
         return redirect(url_for('main.upload_video', we_id=we.id))
         
     return render_template('upload_video.html', title='Upload Video', we=we, form=form)
+
+@bp.route('/uploads/<filename>')
+@login_required
+def uploaded_file(filename):
+    return send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
+
+@bp.route('/complete_profile', methods=['GET', 'POST'])
+@login_required
+def complete_profile():
+    form = ProfileForm()
+    if form.validate_on_submit():
+        current_user.gender = form.gender.data
+        current_user.age = form.age.data
+        current_user.weight = form.weight.data
+        current_user.height = form.height.data
+        db.session.commit()
+        flash('Profile completed successfully!')
+        return redirect(url_for('main.dashboard'))
+    elif request.method == 'GET':
+        form.gender.data = current_user.gender
+        form.age.data = current_user.age
+        form.weight.data = current_user.weight
+        form.height.data = current_user.height
+    return render_template('complete_profile.html', title='Complete Profile', form=form)
+
+@bp.route('/profile')
+@login_required
+def profile():
+    return render_template('profile.html', title='Profile')
+
+@bp.route('/history')
+@login_required
+def history():
+    workouts = db.session.scalars(
+        db.select(Workout)
+        .where(Workout.user_id == current_user.id)
+        .order_by(Workout.workout_date.desc())
+    ).all()
+    
+    # Group workouts by date for Section A (The Log)
+    grouped_workouts = {}
+    for w in workouts:
+        date_str = w.workout_date.isoformat()
+        if date_str not in grouped_workouts:
+            grouped_workouts[date_str] = []
+        grouped_workouts[date_str].append(w)
+        
+    return render_template('history.html', title='History', grouped_workouts=grouped_workouts)

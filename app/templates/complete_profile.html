@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 mb-4">
+            <div class="card-header bg-dark text-white text-center py-4">
+                <h3 class="mb-0 text-neon">Complete Your Profile</h3>
+                <p class="text-muted mt-2 mb-0">We need a few more details to personalize your experience.</p>
+            </div>
+            <div class="card-body p-4 bg-dark text-white">
+                <form action="" method="post" novalidate>
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-4">
+                        {{ form.gender.label(class="form-label text-muted fw-bold") }}
+                        {{ form.gender(class="form-select bg-dark text-white border-secondary") }}
+                        {% for error in form.gender.errors %}
+                        <div class="text-danger mt-1 small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="mb-4">
+                        {{ form.age.label(class="form-label text-muted fw-bold") }}
+                        {{ form.age(class="form-control bg-dark text-white border-secondary") }}
+                        {% for error in form.age.errors %}
+                        <div class="text-danger mt-1 small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            {{ form.weight.label(class="form-label text-muted fw-bold") }}
+                            {{ form.weight(class="form-control bg-dark text-white border-secondary", placeholder="e.g. 70") }}
+                            {% for error in form.weight.errors %}
+                            <div class="text-danger mt-1 small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            {{ form.height.label(class="form-label text-muted fw-bold") }}
+                            {{ form.height(class="form-control bg-dark text-white border-secondary", placeholder="e.g. 175") }}
+                            {% for error in form.height.errors %}
+                            <div class="text-danger mt-1 small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        {{ form.submit(class="btn btn-primary btn-lg rounded-pill fw-bold") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

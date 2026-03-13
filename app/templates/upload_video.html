@@ -24,13 +24,26 @@
             <div class="card-body">
                 {% if we.video_path %}
                 <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm mb-4" style="background: #000;">
-                    <!-- Placeholder logic since we don't have a static serving route yet, but the user requested player UI -->
-                    <video controls src="{{ url_for('static', filename='uploads/' + we.video_path) }}" class="w-100 h-100 object-fit-contain"></video>
+                    <!-- Video player properly routed to the raw backend upload URL -->
+                    <video controls src="{{ url_for('main.uploaded_file', filename=we.video_path) }}" class="w-100 h-100 object-fit-contain"></video>
                 </div>
                 {% else %}
-                <div class="upload-placeholder p-5 text-center rounded border border-secondary border-dashed mb-4">
+                <div class="upload-placeholder p-5 text-center rounded border border-secondary border-dashed mb-4" id="uploadPlaceholder">
                     <i class="fa-solid fa-cloud-arrow-up fa-3x text-muted mb-3"></i>
                     <p class="text-muted mb-0">No video uploaded yet.</p>
+                </div>
+                <!-- Video Preview Container (Hidden by default) -->
+                <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm mb-4 d-none position-relative" id="videoPreviewContainer" style="background: #000;">
+                    <video id="videoPreview" class="w-100 h-100 object-fit-contain" muted loop playsinline controls></video>
+                    
+                    <!-- Analyzing Overlay (Hidden by default) -->
+                    <div id="analyzingOverlay" class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center d-none" style="background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(3px); z-index: 10;">
+                        <div class="spinner-border text-neon mb-3" role="status" style="width: 3rem; height: 3rem;">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <h4 class="text-neon fw-bold mb-0" style="letter-spacing: 2px; text-shadow: 0 0 10px rgba(57,255,20,0.5);">ANALYZING</h4>
+                        <p class="text-white small mt-1">running kinematics model...</p>
+                    </div>
                 </div>
                 {% endif %}
 
@@ -108,28 +121,70 @@
 </div>
 
 <script>
-    // Fake progress bar animation to simulate background AI processing
-    document.getElementById('uploadForm').addEventListener('submit', function(e) {
-        if(document.getElementById('videoInput').value) {
-            document.getElementById('submitBtn').disabled = true;
-            document.getElementById('submitBtn').innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Analyzing...';
-            
-            var progressContainer = document.getElementById('uploadProgressContainer');
-            var progressBar = document.getElementById('uploadProgressBar');
-            progressContainer.classList.remove('d-none');
-            
-            var width = 0;
-            var interval = setInterval(function() {
-                if (width >= 90) {
-                    clearInterval(interval);
-                    // It will remain at 90% until the actual page reload happens on success
-                } else {
-                    width += Math.random() * 15;
-                    if(width > 90) width = 90;
-                    progressBar.style.width = width + '%';
-                    progressBar.setAttribute('aria-valuenow', width);
+    document.addEventListener('DOMContentLoaded', function() {
+        const videoInput = document.getElementById('videoInput');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+        const videoPreviewContainer = document.getElementById('videoPreviewContainer');
+        const videoPreview = document.getElementById('videoPreview');
+        const analyzingOverlay = document.getElementById('analyzingOverlay');
+        const uploadForm = document.getElementById('uploadForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const progressContainer = document.getElementById('uploadProgressContainer');
+        const progressBar = document.getElementById('uploadProgressBar');
+
+        // Handle File Selection
+        if(videoInput) {
+            videoInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const fileURL = URL.createObjectURL(file);
+                    videoPreview.src = fileURL;
+                    
+                    if (uploadPlaceholder) {
+                        uploadPlaceholder.classList.add('d-none');
+                    }
+                    if (videoPreviewContainer) {
+                        videoPreviewContainer.classList.remove('d-none');
+                    }
                 }
-            }, 500);
+            });
+        }
+
+        // Handle Form Submission (Play Video + Overlay)
+        if(uploadForm) {
+            uploadForm.addEventListener('submit', function(e) {
+                if(videoInput && videoInput.value) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Analyzing...';
+                    
+                    if (progressContainer) {
+                        progressContainer.classList.remove('d-none');
+                    }
+
+                    // Reveal the analyzing overlay and lock the video into play state
+                    if (analyzingOverlay) {
+                        analyzingOverlay.classList.remove('d-none');
+                        videoPreview.play().catch(error => {
+                            console.log("Autoplay was prevented by browser logic. Muted playback attempted.");
+                        });
+                    }
+                    
+                    // Fake progress bar animation to simulate background AI processing while waiting for reload
+                    var width = 0;
+                    var interval = setInterval(function() {
+                        if (width >= 90) {
+                            clearInterval(interval);
+                        } else {
+                            width += Math.random() * 15;
+                            if(width > 90) width = 90;
+                            if(progressBar) {
+                                progressBar.style.width = width + '%';
+                                progressBar.setAttribute('aria-valuenow', width);
+                            }
+                        }
+                    }, 500);
+                }
+            });
         }
     });
 </script>

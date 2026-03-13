@@ -8,7 +8,19 @@ class User(UserMixin, db.Model):
     username = db.Column(db.String(64), index=True, unique=True, nullable=False)
     email = db.Column(db.String(120), index=True, unique=True, nullable=False)
     password_hash = db.Column(db.String(256), nullable=False)
+    
+    gender = db.Column(db.String(20), nullable=True)
+    age = db.Column(db.Integer, nullable=True)
+    weight = db.Column(db.Float, nullable=True)
+    height = db.Column(db.Float, nullable=True)
+    
     workouts = db.relationship('Workout', backref='author', lazy='dynamic')
+
+    @property
+    def bmi(self):
+        if self.weight and self.height and self.height > 0:
+            return round(self.weight / ((self.height / 100) ** 2), 1)
+        return None
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)

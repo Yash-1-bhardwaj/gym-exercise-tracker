@@ -65,3 +65,10 @@ class VideoUploadForm(FlaskForm):
         FileAllowed(['mp4', 'mov', 'avi'], 'Video files only!')
     ])
     submit = SubmitField('Upload and Analyze')
+
+class ProfileForm(FlaskForm):
+    gender = SelectField('Gender', choices=[('Male', 'Male'), ('Female', 'Female'), ('Other', 'Other')], validators=[DataRequired()])
+    age = IntegerField('Age', validators=[DataRequired()])
+    weight = FloatField('Weight (kg)', validators=[DataRequired()])
+    height = FloatField('Height (cm)', validators=[DataRequired()])
+    submit = SubmitField('Complete Profile')

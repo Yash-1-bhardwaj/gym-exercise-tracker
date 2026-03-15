@@ -187,8 +187,11 @@ def upload_video(we_id):
         
         we.video_path = filename
         
+        # Get exercise name
+        exercise_name = we.exercise.exercise_name if we.exercise else we.custom_exercise_name
+
         # Run AI analysis
-        feedback = analyze_video(filepath)
+        feedback = analyze_video(filepath, exercise_name)
         we.ai_feedback = feedback
         
         db.session.commit()

@@ -1,0 +1,173 @@
+/* landing.css - Custom Styles for GymTracker Landing Page */
+
+/* Base Styles */
+:root {
+    --primary-color: #0d6efd;
+    --primary-dark: #0a58ca;
+    --text-dark: #1f2937;
+    --text-muted: #6b7280;
+    --light-bg: #f8f9fa;
+    --font-inter: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-inter);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utilities */
+.tracking-wide { letter-spacing: 0.05em; }
+.tracking-wider { letter-spacing: 0.1em; }
+.leading-tight { line-height: 1.25; }
+.max-w-md { max-width: 28rem; }
+.max-w-lg { max-width: 32rem; }
+
+/* Spacing Helpers */
+.py-6 { padding-top: 5rem; padding-bottom: 5rem; }
+
+/* Transitions */
+.transition-nav { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.transition-all { transition: all 0.3s ease; }
+.transition-transform { transition: transform 0.3s ease; }
+.transition-colors { transition: color 0.3s ease, background-color 0.3s ease; }
+
+/* Hover Effects */
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+.hover-scale:hover { transform: scale(1.05); }
+.shadow-hover:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+    transform: translateY(-5px);
+}
+.hover-white:hover { color: #ffffff !important; }
+
+/* Navbar Specifics */
+.navbar.scrolled {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+}
+.nav-link {
+    color: var(--text-dark) !important;
+    position: relative;
+    padding: 0.5rem 1rem !important;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color) !important;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+.nav-link:hover::after, .nav-link.active::after {
+    width: 70%;
+}
+
+/* Hero Section Specifics */
+.hero-section {
+    background: linear-gradient(180deg, #f8fcfd 0%, #ffffff 100%);
+    min-height: 100vh;
+}
+.blur-xl { filter: blur(4rem); }
+.blur-3xl { filter: blur(8rem); }
+
+.bg-shape-1 {
+    width: 500px;
+    height: 500px;
+    top: -100px;
+    left: -100px;
+}
+.bg-shape-2 {
+    width: 400px;
+    height: 400px;
+    bottom: 10%;
+    right: 20%;
+}
+
+.hero-visual-container {
+    perspective: 1000px;
+}
+.main-illustration {
+    width: 80%;
+    max-width: 400px;
+    animation: float-slow 8s ease-in-out infinite;
+}
+
+/* Floating Elements Animations */
+.floating-card {
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+    z-index: 2;
+    backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.9) !important;
+}
+.primary-card {
+    top: 5%;
+    right: -5%;
+    width: 260px;
+    animation-delay: -2s;
+}
+.secondary-card {
+    bottom: 15%;
+    left: -10%;
+    width: 180px;
+    animation-delay: -4s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+@keyframes float-slow {
+    0% { transform: translateY(0px) rotateX(2deg) rotateY(-2deg); }
+    50% { transform: translateY(-20px) rotateX(-2deg) rotateY(2deg); }
+    100% { transform: translateY(0px) rotateX(2deg) rotateY(-2deg); }
+}
+
+/* Feature Cards */
+.feature-card {
+    border: 1px solid rgba(0,0,0,0.05) !important;
+}
+
+/* Services Steps */
+.step-container::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 12.5%;
+    width: 75%;
+    height: 2px;
+    background-color: rgba(13, 110, 253, 0.2);
+    z-index: 0;
+}
+@media (max-width: 991px) {
+    .step-container::before {
+        display: none;
+    }
+}
+
+/* About Section */
+.transform-rotate-15 { transform: rotate(-15deg) scale(1.1); }
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #0dcaf0 100%);
+    box-shadow: inset 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* Pointer Events */
+.pointer-events-none { pointer-events: none; }

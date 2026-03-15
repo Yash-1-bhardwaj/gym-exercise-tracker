@@ -20,7 +20,9 @@ def check_profile_completion():
 @bp.route('/')
 @bp.route('/index')
 def index():
-    return render_template('index.html', title='Home')
+    if current_user.is_authenticated:
+        return redirect(url_for('main.dashboard'))
+    return render_template('landing.html', title='Welcome to GymTracker')
 
 @bp.route('/dashboard')
 @login_required

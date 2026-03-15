@@ -1,12 +1,13 @@
 :root {
-  --bg-dark: #121212;
-  --surface-dark: #1e1e1e;
-  --surface-light: #2c2c2c;
-  --accent-neon: #39FF14;
-  --accent-hover: #32e011;
-  --text-main: #f5f5f5;
-  --text-muted: #a0a0a0;
-  --radius-app: 20px;
+  --bg-dark: #f8f9fa;
+  --surface-dark: #ffffff;
+  --surface-light: #e9ecef;
+  --accent-neon: #0d6efd;
+  --accent-hover: #0a58ca;
+  --accent-cyan: #00c3ff;
+  --text-main: #2d3748;
+  --text-muted: #6c757d;
+  --radius-app: 1rem;
   --font-family-app: 'Inter', -apple-system, system-ui, sans-serif;
 }
 
@@ -45,8 +46,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .sidebar {
   width: 250px;
-  background-color: var(--bg-dark);
-  border-right: 1px solid var(--surface-light);
+  background-color: #ffffff;
+  border-right: none;
+  box-shadow: 2px 0 15px rgba(0,0,0,0.05);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -77,7 +79,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .sidebar-nav .nav-link {
-  color: var(--text-main) !important;
+  color: var(--text-muted) !important;
   font-weight: 500;
   border-radius: 12px;
   padding: 0.75rem 1rem;
@@ -92,7 +94,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .sidebar-nav .nav-link:hover, .sidebar-nav .nav-link.active {
-  background-color: rgba(57, 255, 20, 0.1);
+  background-color: rgba(13, 110, 253, 0.1);
   color: var(--accent-neon) !important;
 }
 
@@ -176,7 +178,7 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--surface-dark);
   border: none;
   border-radius: var(--radius-app);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* White cards with soft drop shadows */
   margin-bottom: 1.5rem;
   overflow: hidden;
 }
@@ -200,37 +202,37 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.4rem;
 }
 .form-control, .form-select {
-  background-color: var(--bg-dark) !important;
+  background-color: #ffffff !important;
   border: 1px solid var(--surface-light) !important;
   color: var(--text-main) !important;
-  border-radius: 12px;
+  border-radius: 0.75rem;
   padding: 0.75rem 1rem;
 }
 .form-control:focus, .form-select:focus {
   border-color: var(--accent-neon) !important;
-  box-shadow: 0 0 0 0.25rem rgba(57, 255, 20, 0.25) !important;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
 }
 
 /* Primary Neon Buttons */
 .btn-primary, .btn-success, .btn-info {
   background-color: var(--accent-neon) !important;
-  color: var(--bg-dark) !important;
+  color: #ffffff !important;
   border: none !important;
-  border-radius: 14px;
+  border-radius: 0.75rem;
   font-weight: 700;
   padding: 0.75rem 1.5rem;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(57, 255, 20, 0.3);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
 }
 .btn-primary:hover, .btn-success:hover, .btn-info:hover {
   background-color: var(--accent-hover) !important;
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(57, 255, 20, 0.4);
+  box-shadow: 0 6px 16px rgba(13, 110, 253, 0.4);
 }
 .btn-outline-secondary {
   color: var(--text-main);
   border-color: var(--surface-light);
-  border-radius: 14px;
+  border-radius: 0.75rem;
 }
 .btn-outline-secondary:hover {
   background-color: var(--surface-light);
@@ -239,11 +241,11 @@ h1, h2, h3, h4, h5, h6 {
 .btn-outline-info {
   color: var(--accent-neon);
   border-color: var(--accent-neon);
-  border-radius: 12px;
+  border-radius: 0.75rem;
 }
 .btn-outline-info:hover {
   background-color: var(--accent-neon);
-  color: var(--bg-dark);
+  color: #ffffff;
 }
 
 /* List Groups */
@@ -259,13 +261,13 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Alerts */
 .alert-info {
-  background-color: rgba(57, 255, 20, 0.1);
+  background-color: rgba(13, 110, 253, 0.1);
   color: var(--accent-neon);
   border: 1px solid var(--accent-neon);
   border-radius: 12px;
 }
 .btn-close {
-  filter: invert(1) grayscale(100%) brightness(200%);
+  filter: none;
 }
 
 .text-neon {
@@ -308,10 +310,10 @@ h1, h2, h3, h4, h5, h6 {
   user-select: none;
 }
 .pill-radio:checked + .pill-label {
-  background-color: rgba(57, 255, 20, 0.1);
+  background-color: rgba(13, 110, 253, 0.1);
   border-color: var(--accent-neon);
   color: var(--accent-neon);
-  box-shadow: 0 4px 12px rgba(57, 255, 20, 0.2);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
 }
 
 /* Vertical Timeline (Dashboard History) */
@@ -359,7 +361,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .timeline-content:hover {
   transform: translateX(4px);
-  border-color: rgba(57, 255, 20, 0.4);
+  border-color: rgba(13, 110, 253, 0.4);
 }
 
 /* FullCalendar Overrides for Dark Mode & Layout */
@@ -395,14 +397,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .fc-day-today {
-  background-color: rgba(57, 255, 20, 0.1) !important;
+  background-color: rgba(13, 110, 253, 0.1) !important;
 }
 
 /* Event Styles */
 .fc-event {
   background-color: var(--accent-neon) !important;
   border-color: var(--accent-neon) !important;
-  color: var(--bg-dark) !important;
+  color: #ffffff !important;
   font-weight: 600;
   border-radius: 4px;
   padding: 2px 4px;
@@ -412,15 +414,16 @@ h1, h2, h3, h4, h5, h6 {
 /* Toolbar Buttons */
 .fc-button-primary {
   background-color: var(--surface-light) !important;
-  border-color: var(--surface-light) !important;
+  border-color: transparent !important;
   color: var(--text-main) !important;
   text-transform: capitalize;
+  border-radius: 0.5rem;
 }
 .fc-button-primary:hover {
-  background-color: var(--accent-neon) !important;
-  color: var(--bg-dark) !important;
+  background-color: rgba(13, 110, 253, 0.1) !important;
+  color: var(--accent-neon) !important;
 }
 .fc-button-active {
   background-color: var(--accent-neon) !important;
-  color: var(--bg-dark) !important;
+  color: #ffffff !important;
 }

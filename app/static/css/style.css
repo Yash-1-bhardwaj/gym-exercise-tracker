@@ -427,3 +427,36 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--accent-neon) !important;
   color: #ffffff !important;
 }
+/* --- Mobile FullCalendar Cleanup --- */
+@media (max-width: 768px) {
+    /* Hide the text inside the event */
+    .fc-event-title-container,
+    .fc-event-main {
+        display: none !important;
+    }
+    
+    /* Shrink the blue background box into a tiny dot */
+    .fc-daygrid-event {
+        height: 6px !important;
+        width: 6px !important;
+        border-radius: 50% !important;
+        margin: 2px auto !important;
+        padding: 0 !important;
+        border: none !important;
+    }
+    
+    /* Make the dots line up neatly in a row under the date number */
+    .fc-daygrid-day-events {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 2px;
+        margin-top: 2px !important;
+    }
+    
+    /* Remove the extra bottom margin FullCalendar adds to cells */
+    .fc-daygrid-day-bottom {
+        display: none !important;
+    }
+}

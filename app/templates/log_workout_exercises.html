@@ -172,23 +172,32 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // ── Video map: exercise name (lowercase, trimmed) → filename in /static/defaultexercises/ ──
     // Filenames are served exactly as stored on disk (case-sensitive on Linux).
+    // Keys = exercise name as it appears in the dropdown (lowercase, trimmed)
+    // Values = EXACT filename on disk in /static/defaultexercises/
     const videoMap = {
-        'barbell curls'               : 'Barbell curls.mp4',
+        'barbell curl'                : 'Barbell Curl.mp4',
+        'barbell curls'               : 'Barbell Curl.mp4',
         'barbell row'                 : 'Barbell row.mp4',
         'bench press'                 : 'Bench press.mp4',
         'incline dumbbell press'      : 'Incline dumbell press.mp4',
         'incline dumbell press'       : 'Incline dumbell press.mp4',
-        'lateral raises'              : 'Lateral raises.mp4',
+        'lateral raise'               : 'Lateral Raise.mp4',
+        'lateral raises'              : 'Lateral Raise.mp4',
         'leg press'                   : 'Leg press.mp4',
-        'overhead triceps extensions' : 'Overhead triceps extensions.mp4',
+        'overhead triceps extension'  : 'Overhead Triceps Extension.mp4',
+        'overhead triceps extensions' : 'Overhead Triceps Extension.mp4',
         'plank'                       : 'Plank.mp4',
         'triceps pushdown'            : 'Triceps pushdown.mp4',
-        'crunches'                    : 'crunches.mp4',
-        'hammer curls'                : 'hammer curls.mp4',
+        'crunch'                      : 'Crunch.mp4',
+        'crunches'                    : 'Crunch.mp4',
+        'hammer curl'                 : 'Hammer Curl.mp4',
+        'hammer curls'                : 'Hammer Curl.mp4',
         'overhead press'              : 'overhead press.mp4',
         'pull ups'                    : 'pull ups.mp4',
+        'pull up'                     : 'pull ups.mp4',
         'pull-ups'                    : 'pull ups.mp4',
-        'squats'                      : 'squats.mp4'
+        'squat'                       : 'Squat.mp4',
+        'squats'                      : 'Squat.mp4'
     };
 
     // ── Helper: show or hide the video tutorial ───────────────────────────────

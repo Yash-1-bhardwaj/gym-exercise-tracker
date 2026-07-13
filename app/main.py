@@ -180,22 +180,39 @@ def upload_video(we_id):
     form = VideoUploadForm()
     if form.validate_on_submit():
         f = form.video.data
-        filename = secure_filename(f.filename)
-        filename = f"{current_user.id}_{we.id}_{int(datetime.now().timestamp())}_{filename}"
+        original_filename = secure_filename(f.filename)
+        filename = f"{current_user.id}_{we.id}_{int(datetime.now().timestamp())}_{original_filename}"
         filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], filename)
+        
+        # 1. Save temporarily to EC2 so the AI can read it
         f.save(filepath)
         
-        we.video_path = filename
-        
-        # Get exercise name
+        # 2. Run AI analysis on the local file
         exercise_name = we.exercise.exercise_name if we.exercise else we.custom_exercise_name
-
-        # Run AI analysis
         feedback = analyze_video(filepath, exercise_name)
         we.ai_feedback = feedback
         
+        # 3. Upload to S3!
+        s3.upload_file(
+            filepath,
+            BUCKET_NAME,
+            filename,
+            ExtraArgs={
+                "ContentType": f.content_type,
+                "ContentDisposition": "inline"
+            }
+        )
+        
+        # 4. Save the S3 URL to your database (Make sure region matches your bucket!)
+        s3_url = f"https://{BUCKET_NAME}.s3.ap-south-1.amazonaws.com/{filename}"
+        we.video_path = s3_url
+        
+        # 5. Delete the temporary local file to keep EC2 clean
+        if os.path.exists(filepath):
+            os.remove(filepath)
+            
         db.session.commit()
-        flash('Video uploaded and analyzed successfully!', 'success')
+        flash('Video analyzed and safely stored in AWS S3!', 'success')
         return redirect(url_for('main.upload_video', we_id=we.id))
         
     return render_template('upload_video.html', title='Upload Video', we=we, form=form)

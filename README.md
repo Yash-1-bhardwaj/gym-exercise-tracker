@@ -312,4 +312,6 @@ This project demonstrates practical implementation of:
 # 👨‍💻 Authors
 
 Developed as an academic project to combine **Web Development**, **Artificial Intelligence**, and **Computer Vision** for intelligent fitness tracking and exercise analysis.
+<img width="1910" height="956" alt="Screenshot 2026-07-13 200213" src="https://github.com/user-attachments/assets/451ea13c-a015-4c95-9093-25b94f98ea65" />
+<img width="1903" height="973" alt="Screenshot 2026-07-13 200343" src="https://github.com/user-attachments/assets/3f76a115-3aaf-48df-9e12-2f8ea7f93246" />
 <img width="1901" height="903" alt="Screenshot 2026-07-13 200543" src="https://github.com/user-attachments/assets/811a5cae-95d9-439c-b894-4d2061298a64" />
